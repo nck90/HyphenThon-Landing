@@ -1,5 +1,7 @@
 import { Montserrat, Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
+import CustomCursor from "@/components/CustomCursor";
+import ScrollProgress from "@/components/ScrollProgress";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -22,8 +24,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ko" className="dark">
       <body
-        className={`${notoSans.variable} ${montserrat.variable} bg-background text-foreground antialiased selection:bg-primary/30 selection:text-white`}
+        className={`${notoSans.variable} ${montserrat.variable} bg-background text-foreground antialiased selection:bg-[#0055FF]/30 selection:text-white md:cursor-none`}
       >
+        <ScrollProgress />
+        <CustomCursor />
         {children}
       </body>
     </html>

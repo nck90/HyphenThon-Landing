@@ -1,36 +1,75 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+
+// The text content broken into lines or distinct chunks for scroll-reveal
+const textLines = [
+    "10대, 20대 예비 창업가와",
+    "초기 개발자들에게",
+    "도전과 실행의 동기를 쥐어줍니다."
+];
+
+// Helper component for animating individual lines relative to their own scroll position
+function AnimatedLine({ text, index, progress }) {
+    // Use a targeted range for each line's reveal (staggering slightly)
+    const start = index * 0.15;
+    const end = start + 0.3;
+
+    // Brighten from dark gray to pure white
+    const opacity = useTransform(progress, [start, end], [0.15, 1]);
+    // Slight pop-up effect
+    const y = useTransform(progress, [start, end], [20, 0]);
+
+    return (
+        <motion.div style={{ opacity, y }} className="overflow-hidden py-1">
+            {text}
+        </motion.div>
+    );
+}
 
 export default function CoreValue() {
+    const containerRef = useRef(null);
+
+    // Track scroll over the height of this section specifically
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start center", "end center"]
+    });
+
     return (
-        <section id="about" className="relative flex w-full flex-col items-center justify-center bg-background py-32 sm:py-48">
-            <div className="mx-auto flex w-full max-w-7xl flex-col px-6">
+        <section ref={containerRef} id="about" className="relative flex min-h-[150vh] w-full flex-col items-center justify-center bg-[#000000] py-32">
+            {/* Sticky container holds text in center of screen while scrolling down this section */}
+            <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-center px-6">
+
                 <motion.div
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.8 }}
-                    className="flex flex-col gap-6"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    className="mb-12 flex items-center justify-center gap-4"
                 >
-                    <div className="flex items-center gap-4">
-                        <span className="h-[1px] w-12 bg-primary"></span>
-                        <span className="font-montserrat text-sm font-bold tracking-[0.2em] text-primary">CORE VALUE</span>
-                    </div>
-
-                    <h2 className="max-w-4xl text-4xl font-semibold leading-[1.3] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[4rem]">
-                        "10대, 20대 예비 창업가와 개발자들에게 <span className="text-accent">도전과 실행의 동기</span>를 쥐어주고 싶습니다."
-                    </h2>
-
-                    <div className="mt-12 flex flex-col gap-8 border-l border-white/10 pl-6 md:pl-10">
-                        <p className="max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">
-                            하이픈톤은 단순한 개발 대회가 아닙니다. 지금도 망설이고 있는 수많은 주니어 인재들에게 <strong>"실질적인 프로덕트 런칭 경험"</strong>을 선사하는 것이 가장 큰 목적입니다.
-                        </p>
-                        <p className="max-w-3xl text-lg leading-relaxed text-white sm:text-xl">
-                            가장 큰 리스크는 '실패하는 것'이 아니라 <span className="font-bold underline decoration-primary decoration-2 underline-offset-4">지금 도전하지 않는 것</span>입니다.
-                        </p>
-                    </div>
+                    <span className="font-montserrat text-sm font-bold tracking-[0.2em] text-[#0055FF]">CORE VALUE</span>
                 </motion.div>
+
+                <h2 className="flex flex-col text-center font-bold tracking-[-0.05em] text-white">
+                    <span className="text-[10vw] sm:text-[8vw] md:text-6xl lg:text-[5.5rem] leading-[1.1]">
+                        {textLines.map((line, i) => (
+                            <AnimatedLine key={i} text={line} index={i} progress={scrollYProgress} />
+                        ))}
+                    </span>
+                </h2>
+
+                <motion.div
+                    style={{ opacity: useTransform(scrollYProgress, [0.6, 0.9], [0, 1]) }}
+                    className="mt-24 flex max-w-4xl flex-col items-center gap-8 text-center"
+                >
+                    <p className="text-xl leading-relaxed tracking-tight text-[#A0A0A0] sm:text-2xl">
+                        하이픈톤은 단순한 해커톤이 아닙니다.<br />
+                        압도적 제약 아래 실질적 제품을 런칭하며<br />
+                        가장 큰 리스크인 <span className="text-white font-bold">"도전하지 않는 것"</span>을 파괴합니다.
+                    </p>
+                </motion.div>
+
             </div>
         </section>
     );

@@ -1,29 +1,42 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #050505;
-  --color-foreground: #F5F5F7;
+  --color-background: #000000;
+  /* Pure Black */
+  --color-foreground: #FFFFFF;
+  /* Pure White */
 
   --color-surface: #111111;
-  --color-surface-hover: #1A1A1A;
+  --color-surface-hover: #161616;
 
-  --color-primary: #3B82F6;
-  --color-primary-hover: #2563EB;
+  /* Electric Blue for Tech vibe - matching JobKorea reference */
+  --color-primary: #0055FF;
+  --color-primary-hover: #0044CC;
 
-  --color-accent: #F59E0B;
+  --color-accent: #0055FF;
+  /* Unified focus */
 
   --color-border: rgba(255, 255, 255, 0.1);
-  --color-muted: #A1A1AA;
+  --color-muted: #A0A0A0;
+  /* Soft contrast gray */
 }
 
-:root {
-  --background: #050505;
-  --foreground: #F5F5F7;
+/* Typography Overrides for Extreme Impact */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.jobkorea-heading {
+  letter-spacing: -0.05em;
+  /* Extreme tight tracking */
+  line-height: 1.1;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-notosans), var(--font-montserrat), sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -31,19 +44,25 @@ body {
 
 /* Utilities */
 @layer utilities {
-  .glass {
-    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  .glass-premium {
+    background-color: rgba(17, 17, 17, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
   }
 
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-white/50;
+  .text-gradient-premium {
+    background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, #FFFFFF, rgba(255, 255, 255, 0.5));
   }
+}
 
-  /* Abstract dark animated grid for hero */
-  .bg-grid {
-    background-size: 50px 50px;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-  }
+/* Hide scrollbar for clean premium feel in certain horizontal containers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

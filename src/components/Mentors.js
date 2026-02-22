@@ -11,57 +11,66 @@ const mentors = [
 
 export default function Mentors() {
     return (
-        <section className="relative w-full bg-background py-32 sm:py-48">
+        <section className="relative w-full bg-[#000000] py-32 sm:py-48">
             <div className="mx-auto flex w-full max-w-7xl flex-col px-6">
 
-                <div className="mb-20 text-center">
+                <div className="mb-24">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="flex items-center justify-center gap-4 mb-6"
+                        className="mb-8 flex items-center gap-4"
                     >
-                        <span className="h-[1px] w-8 bg-accent"></span>
-                        <span className="font-montserrat text-sm font-bold tracking-[0.2em] text-accent">MENTORS</span>
-                        <span className="h-[1px] w-8 bg-accent"></span>
+                        <span className="font-montserrat text-sm font-bold tracking-[0.2em] text-[#0055FF]">MENTORS</span>
+                        <span className="h-[1px] w-24 bg-gradient-to-r from-[#0055FF] to-transparent"></span>
                     </motion.div>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
-                        className="text-3xl font-bold tracking-tight text-white sm:text-5xl"
+                        className="text-[8vw] sm:text-5xl lg:text-7xl font-black tracking-[-0.05em] text-white leading-none"
                     >
-                        함께할 길잡이들
+                        기준을 세우는 사람들
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.2 }}
-                        className="mt-4 text-lg text-muted"
+                        className="mt-6 text-xl tracking-tight text-[#A0A0A0] font-medium"
                     >
-                        현업 최고의 시니어 개발자 및 심사역들이 여러분의 여정에 함께합니다.
+                        스타트업 생태계 최고 수준의 시니어 개발자 및 심사역 참여
                     </motion.p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+                {/* 
+          Borderless, sleek grid focusing purely on typography and the image subject.
+          JobKorea style character cards usually strip away unnecessary borders.
+        */}
+                <div className="grid grid-cols-2 gap-x-6 gap-y-16 md:gap-x-12 lg:grid-cols-4">
                     {mentors.map((mentor, index) => (
                         <motion.div
                             key={index}
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-50px" }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface p-6 sm:p-8"
+                            transition={{ duration: 0.6, delay: index * 0.1 }}
+                            className="group flex flex-col"
                         >
-                            {/* Profile Image Placeholder */}
-                            <div className="mb-6 aspect-square w-full rounded-full bg-white/5 transition-colors group-hover:bg-white/10" />
+                            {/* Profile Image Placeholder - Dark Tech style */}
+                            <div className="relative mb-6 aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#111111] transition-transform duration-500 group-hover:-translate-y-2">
+                                {/* Subtle Electric Blue overlay on hover */}
+                                <div className="absolute inset-0 bg-[#0055FF]/0 transition-colors duration-500 group-hover:bg-[#0055FF]/20 mix-blend-color" />
 
-                            <div className="text-center">
-                                <h3 className="text-xl font-bold text-white mb-1">{mentor.name}</h3>
-                                <p className="text-sm font-medium text-primary">{mentor.role}</p>
-                                <p className="mt-2 text-xs text-muted">{mentor.company}</p>
+                                {/* Image Placeholder */}
+                                <div className="absolute inset-x-8 bottom-0 top-12 rounded-t-full bg-white/5 opacity-50" />
+                            </div>
+
+                            <div className="flex flex-col gap-1">
+                                <p className="font-montserrat text-xs font-bold tracking-widest text-[#0055FF]">{mentor.role}</p>
+                                <h3 className="text-2xl font-black tracking-tight text-white">{mentor.name}</h3>
+                                <p className="mt-1 text-sm font-medium tracking-tight text-[#A0A0A0]">{mentor.company}</p>
                             </div>
                         </motion.div>
                     ))}
