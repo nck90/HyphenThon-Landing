@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import TiltCard from "@/components/TiltCard";
 
 export default function Audience() {
     return (
@@ -36,7 +37,7 @@ export default function Audience() {
                 <div className="relative flex flex-col gap-10">
 
                     {/* Founder Card */}
-                    <div className="sticky top-32 z-10 flex w-full flex-col overflow-hidden rounded-[2rem] border border-white/5 bg-[#111111] p-10 shadow-2xl transition-transform hover:scale-[1.02]">
+                    <TiltCard className="sticky top-32 z-10 flex w-full flex-col p-10 shadow-2xl transition-transform hover:scale-[1.02]">
                         <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#0055FF]/20 blur-[80px]" />
                         <div className="flex flex-col gap-8 md:flex-row md:justify-between lg:items-center">
                             <div className="flex flex-col gap-4 md:w-1/2">
@@ -56,10 +57,10 @@ export default function Audience() {
                                 </p>
                             </div>
                         </div>
-                    </div>
+                    </TiltCard>
 
                     {/* Builder Card */}
-                    <div className="sticky top-40 z-20 flex w-full flex-col overflow-hidden rounded-[2rem] border border-white/5 bg-[#161616] p-10 shadow-2xl transition-transform hover:scale-[1.02]">
+                    <TiltCard className="sticky top-40 z-20 flex w-full flex-col p-10 shadow-2xl transition-transform hover:scale-[1.02]">
                         <div className="absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-white/5 blur-[80px]" />
                         <div className="flex flex-col gap-8 md:flex-row md:justify-between lg:items-center">
                             <div className="flex flex-col gap-4 md:w-1/2">
@@ -79,7 +80,7 @@ export default function Audience() {
                                 </p>
                             </div>
                         </div>
-                    </div>
+                    </TiltCard>
 
                 </div>
             </div>

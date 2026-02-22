@@ -9,6 +9,9 @@ import Schedule from "@/components/Schedule";
 import Prizes from "@/components/Prizes";
 import Mentors from "@/components/Mentors";
 import Footer from "@/components/Footer";
+import MagneticButton from "@/components/MagneticButton";
+import StaggeredText from "@/components/StaggeredText";
+import ImpactNumbers from "@/components/ImpactNumbers";
 
 export default function Home() {
   const containerRef = useRef(null);
@@ -114,20 +117,21 @@ export default function Home() {
               ></div>
 
               <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
-                <h2 className="text-5xl font-bold leading-tight tracking-[-0.05em] text-white sm:text-7xl md:text-8xl">
-                  극단적 몰입이<br />만들어내는<br /><span className="text-[#0055FF]">가장 빠른 MVP.</span>
-                </h2>
+                <StaggeredText
+                  text={`극단적 몰입이\n만들어내는\n가장 빠른 MVP.`}
+                  className="text-5xl font-bold leading-tight tracking-[-0.05em] text-white sm:text-7xl md:text-8xl"
+                />
 
                 <div className="mt-16 flex flex-col gap-4 sm:flex-row pointer-events-auto">
-                  <button className="group relative flex h-16 items-center justify-center gap-3 overflow-hidden rounded-full bg-[#0055FF] px-10 text-lg font-bold tracking-tight text-white transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(0,85,255,0.4)]">
+                  <MagneticButton intensity={0.2} className="group relative flex h-16 items-center justify-center gap-3 overflow-hidden rounded-full bg-[#0055FF] px-10 text-lg font-bold tracking-tight text-white transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(0,85,255,0.4)]">
                     <span className="relative z-10 flex items-center gap-3">
                       사전 신청하기 (미정)
                       <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                     </span>
-                  </button>
-                  <button className="relative flex h-16 items-center justify-center overflow-hidden rounded-full glass-premium px-10 text-lg font-bold tracking-tight text-white transition-all hover:bg-white/10 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]">
+                  </MagneticButton>
+                  <MagneticButton intensity={0.15} className="relative flex h-16 items-center justify-center overflow-hidden rounded-full glass-premium px-10 text-lg font-bold tracking-tight text-white transition-all hover:bg-white/10 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]">
                     <span className="relative z-10">제안서 다운로드</span>
-                  </button>
+                  </MagneticButton>
                 </div>
               </div>
             </div>
@@ -146,6 +150,7 @@ export default function Home() {
 
       {/* Modular Sections */}
       <CoreValue />
+      <ImpactNumbers />
       <Audience />
       <Schedule />
       <Prizes />
